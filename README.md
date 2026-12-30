@@ -99,8 +99,8 @@ $env:BAOLIANGXIA_AGENT_GATEWAY_API_KEY = "your-api-key"
 
 | 类型   | 模型标识                                                                                                                                                                                                                                       |
 |------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 图片   | `doubao-seedream-4.5` `doubao-seedream-5.0-lite` `doubao-seedream-5.0-pro` `zl-ooe-3.1-flash-image-t` `zl-pep-image-2-async` `zl-pep-image-2.5-flare-async` `zl-pep-image-2.5-sunburst-async` |
-| 视频   | `doubao-seedance-2.0` `doubao-seedance-2.0-fast` `doubao-seedance-2.0-mini` `doubao-seedance-2.5` `happyhorse-1.1` `jielan-video` `jielan-video-lite` `jielan-video-mini` `kling-v3-omni` `MiniMax-H3` `wan3.0-video` `wan3.0-video-prime` |
+| 图片   | `doubao-seedream-4.5` `doubao-seedream-5.0-lite` `doubao-seedream-5.0-pro` `zl-ooe-3.1-flash-image-t` `zl-ooe-nano-banana-3` `zl-pep-image-2-async` `zl-pep-image-2.5-flare-async` `zl-pep-image-2.5-sunburst-async` |
+| 视频   | `doubao-seedance-2.0` `doubao-seedance-2.0-fast` `doubao-seedance-2.0-mini` `doubao-seedance-2.5` `happyhorse-1.1` `happywan` `happywan-prime` `jielan-video` `jielan-video-lite` `jielan-video-mini` `kling-4.0` `kling-4.0-flash` `kling-4.5-preview` `kling-v3-omni` `MiniMax-H3` `wan3.0-video` `wan3.0-video-prime` |
 | 爆款复刻 | 即将支持                                                                                                                                                                                                                                       |
 | 视频超分 | 仅用于视频提升画质，使用 `skills/baoliangxia-skills/scripts/create_video_super_resolution.py` |
 

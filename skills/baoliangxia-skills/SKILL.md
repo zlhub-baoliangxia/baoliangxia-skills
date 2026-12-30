@@ -1,7 +1,7 @@
 ---
 name: baoliangxia-skill
-description: 爆量匣 (baoliangxia) AI 生图、生视频技能 - 通过 Agent Gateway 调用 Seedream、Seedance、GPT Image 2、Kling、Wan、MiniMax-H3、Vidu、HappyHorse、即梦视频等模型。覆盖场景：文生图、图生图、参考图生成、文生视频、图生视频、首尾帧、参考视频/音频生成、数字人口播、对口型（lip-sync）、视频超分/提升清晰度、剧集带货短剧广告、本地素材上传、查询生成进度、下载生成结果、配置 API Key。当用户提到爆量匣、baoliangxia，或要求"画一张/生成一张图""做个海报""生成一段视频/广告片""把这张图做成视频""让这个人物说话""提升视频清晰度""查一下生成状态"时都应触发。Use when the user asks to generate, create, draw, edit, modify, upscale, lip-sync, or check any image, video, or media asset through baoliangxia/爆量匣, including local media upload, generation status, downloads, API-key setup, or garbled Chinese REST prompts.
-version: 1.0.9
+description: 爆量匣 (baoliangxia) AI 生图、生视频技能 - 通过 Agent Gateway 调用 Seedream、Seedance、Nano 3、GPT Image 2、Kling、Wan、HappyWan、MiniMax-H3、Vidu、HappyHorse、即梦视频等模型。覆盖场景：文生图、图生图、参考图生成、文生视频、图生视频、首尾帧、参考视频/音频生成、数字人口播、对口型（lip-sync）、视频超分/提升清晰度、剧集带货短剧广告、本地素材上传、查询生成进度、下载生成结果、配置 API Key。当用户提到爆量匣、baoliangxia，或要求"画一张/生成一张图""做个海报""生成一段视频/广告片""把这张图做成视频""让这个人物说话""提升视频清晰度""查一下生成状态"时都应触发。Use when the user asks to generate, create, draw, edit, modify, upscale, lip-sync, or check any image, video, or media asset through baoliangxia/爆量匣, including local media upload, generation status, downloads, API-key setup, or garbled Chinese REST prompts.
+version: 1.0.10
 display_name: baoliangxia-skill
 display_name_en: Baoliangxia · AI Image & Video
 description_zh: 通过爆量匣（baoliangxia）Agent Gateway 生成图片与视频，覆盖文生图、图生图、参考图/参考视频/参考音频驱动、首尾帧、数字人口播与对口型、视频超分、剧集带货短剧广告，并支持本地素材上传、生成进度查询与结果下载。默认图片模型 doubao-seedream-4.5，默认视频模型 doubao-seedance-2.0。
@@ -79,7 +79,9 @@ Read only the selected row's reference. Shared family references are intentional
 
 - Image 2 async → `zl-pep-image-2-async`
 - Image 2.5 async → `zl-pep-image-2.5-flare-async` or `zl-pep-image-2.5-sunburst-async`
+- Nano 3 → `zl-ooe-nano-banana-3`
 - Nano Banana 3.1 Flash → `zl-ooe-3.1-flash-image-t`
+- Kling 4.0 / Kling 4.0 Flash / Kling 4.5 Preview → `kling-4.0` / `kling-4.0-flash` / `kling-4.5-preview`
 - 剧集带货 / Vidu Short Ads → `vidu-short_drama_ads_fast`
 
 Every model available for ordinary image/video generation uses `scripts/create_model_generation.py "PROMPT" --model MODEL [options]`. Run `--list-models` for the machine-readable catalog. Add `--dry-run` to validate and inspect the exact endpoint and payload without reading credentials or making a network request. `video-sr` is a special route: it is only for video super-resolution, so `available: false` in this catalog means it cannot be used by the ordinary video-generation script; the dedicated super-resolution script is available.
@@ -90,6 +92,7 @@ Every model available for ordinary image/video generation uses `scripts/create_m
 | `doubao-seedream-5.0-lite` | `references/models/doubao-seedream-5.0-lite.md` | available |
 | `doubao-seedream-5.0-pro` | `references/models/doubao-seedream-5.0-pro.md` | available |
 | `zl-ooe-3.1-flash-image-t` | `references/models/zl-ooe-3.1-flash-image.md` | available |
+| `zl-ooe-nano-banana-3` | `references/models/zl-ooe-nano-banana-3.md` | available |
 | `zl-pep-image-2-async` | `references/models/zl-pep-image-2.md` | available |
 | `zl-pep-image-2.5-flare-async` | `references/models/zl-pep-image-2.md` | available |
 | `zl-pep-image-2.5-sunburst-async` | `references/models/zl-pep-image-2.md` | available |
@@ -98,9 +101,14 @@ Every model available for ordinary image/video generation uses `scripts/create_m
 | `doubao-seedance-2.0-mini` | `references/models/doubao-seedance-2.0.md` | available |
 | `doubao-seedance-2.5` | `references/models/doubao-seedance-2.5.md` | available |
 | `happyhorse-1.1` | `references/models/happyhorse-1.1.md` | available |
+| `happywan` | `references/models/happywan.md` | available |
+| `happywan-prime` | `references/models/happywan.md` | available |
 | `jielan-video` | `references/models/jielan-video.md` | available |
 | `jielan-video-lite` | `references/models/jielan-video.md` | available |
 | `jielan-video-mini` | `references/models/jielan-video.md` | available |
+| `kling-4.0` | `references/models/kling-4.0.md` | available |
+| `kling-4.0-flash` | `references/models/kling-4.0.md` | available |
+| `kling-4.5-preview` | `references/models/kling-4.5-preview.md` | available |
 | `kling-v3-omni` | `references/models/kling-v3-omni.md` | available |
 | `MiniMax-H3` | `references/models/minimax-h3.md` | available |
 | `video-sr` | `references/models/video-sr.md` | 仅用于视频超分；普通视频生成不可用。使用 `scripts/create_video_super_resolution.py` |
@@ -155,7 +163,7 @@ Use `create_batch_generations.py "PROMPT" --model MODEL --count N` for the same 
 
 | Effective model capability | Batch behavior |
 |---|---|
-| All available video models; `doubao-seedream-5.0-pro`; `zl-ooe-3.1-flash-image-t`; Image 2.5 async models | Submit N independent tasks concurrently without `n`, then poll them together. Default HTTP concurrency is 5, configurable up to 20. |
+| All available video models; `doubao-seedream-5.0-pro`; `zl-ooe-3.1-flash-image-t`; `zl-ooe-nano-banana-3`; Image 2.5 async models | Submit N independent tasks concurrently without `n`, then poll them together. Default HTTP concurrency is 5, configurable up to 20. |
 | `doubao-seedream-4.5`, `doubao-seedream-5.0-lite` | One task at a time per prompt, `n=min(remaining, 15-reference_count)`; wait for completed, count actual outputs, then request only the shortfall. |
 | `zl-pep-image-2-async` | Same completion/count/top-up loop, at most 10 outputs per task. |
 

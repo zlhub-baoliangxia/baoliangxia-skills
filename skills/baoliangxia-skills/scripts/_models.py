@@ -40,7 +40,10 @@ class ModelSpec:
 
 IMAGE_RATIOS = ("9:16", "16:9", "3:4", "4:3", "1:1", "21:9", "3:2", "2:3")
 IMAGE_2_RATIOS = IMAGE_RATIOS + ("5:4", "4:5", "9:21", "2:1", "1:2", "1:3", "3:1")
+NANO_BANANA_3_RATIOS = ("1:1", "3:2", "2:3", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9", "1:4", "4:1", "1:8", "8:1")
 VIDEO_RATIOS = ("9:16", "16:9", "3:4", "4:3", "1:1")
+KLING_V4_RATIOS = ("16:9", "9:16", "1:1", "21:9")
+ADAPTIVE_WIDE_VIDEO_RATIOS = ("adaptive", "16:9", "9:16", "4:3", "3:4", "1:1", "21:9")
 WAN_RATIOS = ("adaptive", "9:16", "16:9", "4:3", "3:4", "1:1")
 
 
@@ -91,6 +94,11 @@ MODELS: dict[str, ModelSpec] = {
         max_input_images=3, default_ratio="16:9",
         gateway_options={"imageSize": ("1K", "2K", "4K")}, gateway_option_defaults={"imageSize": "2K"},
     ),
+    "zl-ooe-nano-banana-3": ModelSpec(
+        "images", "references/models/zl-ooe-nano-banana-3.md",
+        ratios=NANO_BANANA_3_RATIOS, resolutions=("1K", "2K", "4K", "8K"),
+        max_input_images=14, default_ratio="1:1", default_resolution="1K",
+    ),
     "doubao-seedance-2.0": ModelSpec(
         "videos", "references/models/doubao-seedance-2.0.md",
         ratios=VIDEO_RATIOS, resolutions=("480p", "720p", "1080p"), duration_min=4, duration_max=15,
@@ -134,6 +142,22 @@ MODELS: dict[str, ModelSpec] = {
         duration_min=1, duration_max=15, max_reference_images=20, max_reference_videos=20,
         default_ratio="16:9", default_resolution="720P", omit_default_ratio_with_media=True,
     ),
+    "happywan": ModelSpec(
+        "videos", "references/models/happywan.md",
+        ratios=ADAPTIVE_WIDE_VIDEO_RATIOS, resolutions=("480P", "720P", "1080P"),
+        duration_min=2, duration_max=45,
+        max_reference_images=50, max_reference_videos=10,
+        allow_audio=True, max_reference_audios=10,
+        default_ratio="adaptive", default_resolution="720P",
+    ),
+    "happywan-prime": ModelSpec(
+        "videos", "references/models/happywan.md",
+        ratios=ADAPTIVE_WIDE_VIDEO_RATIOS, resolutions=("480P", "720P", "1080P"),
+        duration_min=2, duration_max=45,
+        max_reference_images=50, max_reference_videos=10,
+        allow_audio=True, max_reference_audios=10,
+        default_ratio="adaptive", default_resolution="720P",
+    ),
     "jielan-video": ModelSpec(
         "videos", "references/models/jielan-video.md",
         ratios=VIDEO_RATIOS, resolutions=("720p", "1080p", "2k", "4k"), duration_min=4, duration_max=15,
@@ -167,6 +191,27 @@ MODELS: dict[str, ModelSpec] = {
         max_reference_images=7, max_reference_videos=7, default_ratio="16:9",
         gateway_options={"mode": ("std", "pro", "4k"), "sound": ("on", "off"), "watermark": None},
         gateway_option_defaults={"mode": "pro", "sound": "off", "watermark": False},
+    ),
+    "kling-4.0": ModelSpec(
+        "videos", "references/models/kling-4.0.md",
+        ratios=KLING_V4_RATIOS, resolutions=("720p", "1080p", "4k"),
+        duration_min=3, duration_max=30,
+        max_reference_images=10, max_reference_videos=1,
+        default_ratio="16:9", default_resolution="1080p",
+    ),
+    "kling-4.0-flash": ModelSpec(
+        "videos", "references/models/kling-4.0.md",
+        ratios=KLING_V4_RATIOS, resolutions=("720p",),
+        duration_min=3, duration_max=20,
+        max_reference_images=10, max_reference_videos=1,
+        default_ratio="16:9", default_resolution="720p",
+    ),
+    "kling-4.5-preview": ModelSpec(
+        "videos", "references/models/kling-4.5-preview.md",
+        ratios=ADAPTIVE_WIDE_VIDEO_RATIOS, resolutions=("480p", "1080p"),
+        duration_min=3, duration_max=45, duration_required=True,
+        max_reference_images=9,
+        default_ratio="adaptive", default_resolution="1080p",
     ),
     "MiniMax-H3": ModelSpec(
         "videos", "references/models/minimax-h3.md",
